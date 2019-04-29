@@ -54,4 +54,6 @@ unzip val2014.zip
 
 curl -O http://images.cocodataset.org/annotations/annotations_trainval2014.zip
 unzip annotations_trainval2014.zip
+
+bash /run.sh
 ```
