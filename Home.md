@@ -22,7 +22,7 @@ mkdir workspace
 ```
 Start docker with mounted direcrory `workspace` .
 ```
-docker run -it --runtime nvidia -v /var/run/docker.sock:/var/run/docker.sock -v /home/user/workspace/:/workspace mlmonkey:0.1
+docker run -it --runtime nvidia -v /var/run/docker.sock:/var/run/docker.sock -v /home/user/workspace/:/workspace 140.96.29.39:5000/mlmonkey:0.1
 ```
 ### Run script
 Inside docker container:
