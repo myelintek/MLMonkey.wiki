@@ -19,10 +19,11 @@ here. This directory will be mounted inside containers.
 ```
 cd /home/user
 mkdir workspace
+export WORKDIR=/home/user/workspace
 ```
 Start docker with mounted direcrory `workspace` .
 ```
-docker run -it --runtime nvidia -v /var/run/docker.sock:/var/run/docker.sock -v /home/user/workspace/:/workspace 140.96.29.39:5000/mlmonkey:0.1
+docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace 140.96.29.39:5000/mlmonkey:0.1
 ```
 ### Run script
 Inside docker container:
