@@ -2,6 +2,7 @@
 This page is going to describe how to run benchmarks. 
 Benchmarks used in this test suit are:
 https://github.com/mlperf/training
+
 https://github.com/tensorflow/benchmarks
 
 ### Prerequisites
@@ -12,7 +13,7 @@ https://github.com/tensorflow/benchmarks
 ### Start docker container
 Pull docker image
 ```
-docker pull 140.96.29.39:5000/mlmonkey:0.1
+docker pull 140.96.29.39:5000/mlmonkey:0.4
 ```
 Create a directory that will serve as a workspace for benchmarks. Repository and datasets and logs will be saved 
 here. This directory will be mounted inside containers.
@@ -22,15 +23,18 @@ mkdir workspace
 export WORKDIR=/home/user/workspace
 ```
 Start docker with mounted direcrory `workspace` .
+Mount ImageNet dataset converted to tfrecords into /tfrecords folder (optional). [Instruction](https://github.com/tensorflow/models/tree/master/research/inception#getting-started) how to get ImageNet. If benchmarking script cannot find /tfrecords folder it will skip real data ImageNet training.
 ```
-docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace 140.96.29.39:5000/mlmonkey:0.1
+docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace -v /path/to/tfrecords:/tfrecords 140.96.29.39:5000/mlmonkey:0.4
 ```
 ### Run script
 Inside docker container:
 ```
-bash /run.sh
+service lighttpd start
+bash /scripts/run.sh
 ```
-This script will checkout repository and download COCO dataset. If it wasn't done yet. Script checks is the specific folder exists and decides whether to download or not. If folder exists, but content was modified or removed, script will NOT download!
+Script runs three tests: gpu scalability test, real vs fake data input, object detection on COCO. 
+This script will checkout mlperf repository and download COCO dataset by itself, if it wasn't done yet.
 
 Logs are saved into `/workspace/logs`
 
@@ -56,5 +60,5 @@ unzip val2014.zip
 curl -O http://images.cocodataset.org/annotations/annotations_trainval2014.zip
 unzip annotations_trainval2014.zip
 
-bash /run.sh
+bash /scripts/run.sh
 ```
