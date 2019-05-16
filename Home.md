@@ -18,14 +18,14 @@ docker pull 140.96.29.39:5000/mlmonkey:0.4
 Create a directory that will serve as a workspace for benchmarks. Repository and datasets and logs will be saved 
 here. This directory will be mounted inside containers.
 ```
-cd /home/user
+cd /home/$USER
 mkdir workspace
-export WORKDIR=/home/user/workspace
+export WORKDIR=/home/$USER/workspace
 ```
 Start docker with mounted direcrory `workspace` .
-Mount ImageNet dataset converted to tfrecords into /tfrecords folder (optional). [Instruction](https://github.com/tensorflow/models/tree/master/research/inception#getting-started) how to get ImageNet. If benchmarking script cannot find /tfrecords folder it will skip real data ImageNet training.
+Mount ImageNet dataset converted to tfrecords into /tfrecords folder. [Instruction](https://github.com/tensorflow/models/tree/master/research/inception#getting-started) how to get ImageNet. If benchmarking script cannot find /tfrecords folder it will skip real data ImageNet training.
 ```
-docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace -v /path/to/tfrecords:/tfrecords 140.96.29.39:5000/mlmonkey:0.4
+docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace -v /path/to/tfrecords:/tfrecords --net host 140.96.29.39:5000/mlmonkey:0.4
 ```
 ### Run script
 Inside docker container:
