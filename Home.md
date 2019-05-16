@@ -24,8 +24,10 @@ export WORKDIR=/home/$USER/workspace
 ```
 Start docker with mounted direcrory `workspace` .
 Mount ImageNet dataset converted to tfrecords into /tfrecords folder. [Instruction](https://github.com/tensorflow/models/tree/master/research/inception#getting-started) how to get ImageNet. If benchmarking script cannot find /tfrecords folder it will skip real data ImageNet training.
+
+Forward port 80 to container to check results.
 ```
-docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace -v /path/to/tfrecords:/tfrecords --net host 140.96.29.39:5000/mlmonkey:0.4
+docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace -v /path/to/tfrecords:/tfrecords -p 80:80 140.96.29.39:5000/mlmonkey:0.4
 ```
 ### Run script
 Inside docker container:
@@ -38,6 +40,7 @@ This script will checkout mlperf repository and download COCO dataset by itself,
 
 Logs are saved into `/workspace/logs`
 
+Open machine ip address in web browser to check visualization of results.   
 ### Troubleshooting
 If `FileNotFoundError` occurs, probably there was a problem while downloading dataset.
 Check dataset folder 
