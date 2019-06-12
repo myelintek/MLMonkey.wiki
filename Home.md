@@ -13,7 +13,7 @@ https://github.com/tensorflow/benchmarks
 ### Start docker container
 Pull docker image
 ```
-docker pull 140.96.29.39:5000/mlmonkey:0.4
+docker pull 140.96.29.39:5000/myelintek/mlmonkey:latest
 ```
 Create a directory that will serve as a workspace for benchmarks. Repository and datasets and logs will be saved 
 here. This directory will be mounted inside containers.
@@ -27,7 +27,7 @@ Mount ImageNet dataset converted to tfrecords into /tfrecords folder. [Instructi
 
 Forward port 80 to container to check results.
 ```
-docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace -v /path/to/tfrecords:/tfrecords -p 80:80 140.96.29.39:5000/mlmonkey:0.4
+docker run -it --runtime nvidia -e WORKDIR=$WORKDIR -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR:/workspace -v /path/to/tfrecords:/tfrecords -p 80:80 140.96.29.39:5000/myelintek/mlmonkey:latest
 ```
 ### Run script
 Inside docker container:
@@ -35,33 +35,9 @@ Inside docker container:
 service lighttpd start
 bash /scripts/run.sh
 ```
-Script runs three tests: gpu scalability test, real vs fake data input, object detection on COCO. 
+Script runs next tests: gpu scalability test, real vs fake data input, full Imagenet training, rnn translator. 
 This script will checkout mlperf repository and download COCO dataset by itself, if it wasn't done yet.
 
 Logs are saved into `/workspace/logs`
 
 Open machine ip address in web browser to check visualization of results.   
-### Troubleshooting
-If `FileNotFoundError` occurs, probably there was a problem while downloading dataset.
-Check dataset folder 
-```
-ls /workspace/mlperf/training/object_detection/pytorch/datasets/coco/
-annotations/   train2014/    val2014/
-```
-If the directories aren't there or are empty download and unzip next archives manually, then run script again.
-```
-cd /workspace/mlperf/training/object_detection/pytorch/datasets/coco/
-curl -O https://dl.fbaipublicfiles.com/detectron/coco/coco_annotations_minival.tgz
-tar xzf coco_annotations_minival.tgz
-
-curl -O http://images.cocodataset.org/zips/train2014.zip
-unzip train2014.zip
-
-curl -O http://images.cocodataset.org/zips/val2014.zip
-unzip val2014.zip
-
-curl -O http://images.cocodataset.org/annotations/annotations_trainval2014.zip
-unzip annotations_trainval2014.zip
-
-bash /scripts/run.sh
-```
